@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventMaster - Premium Event Management</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0077b6;
+      padding: 15px 50px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.8em;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      background: url('https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa') center/cover;
+      color: white;
+      padding: 100px 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5em;
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      margin: 10px 0 20px;
+    }
+
+    .hero button {
+      padding: 10px 20px;
+      border: none;
+      background: #00b4d8;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    .hero button:hover {
+      background: #0096c7;
+    }
+
+    /* Events Section */
+    .events {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .events h2 {
+      margin-bottom: 20px;
+      color: #0077b6;
+    }
+
+    .event-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .event-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 300px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .event-card:hover {
+      transform: scale(1.05);
+    }
+
+    .event-card img {
+      width: 100%;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .event-card h3 {
+      color: #023e8a;
+      margin: 15px 0 5px;
+    }
+
+    .event-card p {
+      padding: 0 15px 20px;
+      font-size: 0.95em;
+      color: #555;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 1.5em;
+      cursor: pointer;
+      color: #555;
+    }
+
+    /* Register Section */
+    .register {
+      background: #e0f7fa;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    form {
+      display: inline-block;
+      text-align: left;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: #0077b6;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0096c7;
+    }
+
+    #msg {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      background: #0077b6;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      nav a {
+        margin-left: 10px;
+        font-size: 0.9em;
+      }
+
+      .event-list {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>EventMaster</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#register">Register</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h2>Welcome to EventMaster</h2>
+    <p>We organize world-class events to make your moments unforgettable!</p>
+    <button onclick="scrollToSection('events')">Explore Events</button>
+  </section>
+
+  <section id="events" class="events">
+    <h2>Upcoming Events</h2>
+    <div class="event-list">
+      <div class="event-card" onclick="openEvent('Tech Summit 2025')">
+        <img src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51" alt="Tech Summit">
+        <h3>Tech Summit 2025</h3>
+        <p>Join the biggest tech conference of the year.</p>
+      </div>
+
+      <div class="event-card" onclick="openEvent('Music Fest 2025')">
+        <img src="https://images.unsplash.com/photo-1518972559570-1ecb5cb9fbb1" alt="Music Fest">
+        <h3>Music Fest 2025</h3>
+        <p>Experience live performances from top artists!</p>
+      </div>
+
+      <div class="event-card" onclick="openEvent('Startup Expo 2025')">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" alt="Startup Expo">
+        <h3>Startup Expo 2025</h3>
+        <p>Connect with innovators and investors globally.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Modal -->
+  <div id="eventModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeEvent()">&times;</span>
+      <h2 id="eventTitle"></h2>
+      <p id="eventDescription"></p>
+      <button onclick="scrollToSection('register')">Register Now</button>
+    </div>
+  </div>
+
+  <section id="register" class="register">
+    <h2>Register for an Event</h2>
+    <form id="registerForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+
+      <label for="event">Select Event:</label>
+      <select id="event" required>
+        <option value="">-- Choose an Event --</option>
+        <option value="Tech Summit 2025">Tech Summit 2025</option>
+        <option value="Music Fest 2025">Music Fest 2025</option>
+        <option value="Startup Expo 2025">Startup Expo 2025</option>
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+    <p id="msg"></p>
+  </section>
+
+  <footer id="contact">
+    <p>📞 Contact us: support@eventmaster.com | 📍 Bangalore, India</p>
+    <p>&copy; 2025 EventMaster. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openEvent(title) {
+      const modal = document.getElementById('eventModal');
+      const eventTitle = document.getElementById('eventTitle');
+      const eventDesc = document.getElementById('eventDescription');
+
+      eventTitle.textContent = title;
+      eventDesc.textContent = `You are about to learn more about ${title}. Join us for an exciting and memorable experience!`;
+      modal.style.display = 'flex';
+    }
+
+    function closeEvent() {
+      document.getElementById('eventModal').style.display = 'none';
+    }
+
+    // Form submission
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const event = document.getElementById('event').value;
+      const msg = document.getElementById('msg');
+
+      if (!name || !email || !event) {
+        msg.textContent = '⚠️ Please fill out all fields.';
+        msg.style.color = 'red';
+        return;
+      }
+
+      msg.textContent = `✅ Thank you, ${name}! You have successfully registered for ${event}.`;
+      msg.style.color = 'green';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
